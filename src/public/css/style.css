@@ -1,0 +1,616 @@
+/* =========================================================
+   Camagru - modern light design
+   All colors and sizes are in the variables below:
+   change them here to change the whole site.
+   ========================================================= */
+
+/* ===== Variables ===== */
+/* :ROOT = THE WHOLE PAGE ; --NAME: VALUE CREATES A CSS VARIABLE */
+:root {
+    --bg:         #f5f6fa;   /* page background */
+    --surface:    #ffffff;   /* cards */
+    --text:       #1f2330;   /* main text */
+    --muted:      #6b7280;   /* secondary text */
+    --border:     #e5e7eb;   /* thin lines */
+    --accent:     #7c5cff;   /* main color (violet) */
+    --accent-2:   #ec4899;   /* second color (pink) for gradients */
+    --danger:     #ef4444;   /* delete / errors */
+    --success:    #10b981;   /* success messages */
+    --radius:     14px;      /* rounded corners */
+    /* RGBA(): A COLOR WITH TRANSPARENCY (LAST NUMBER: 0 = INVISIBLE, 1 = SOLID) */
+    --shadow:     0 4px 20px rgba(17, 24, 39, 0.06);
+    /* LINEAR-GRADIENT(): A SMOOTH MIX FROM ONE COLOR TO ANOTHER */
+    /* VAR(): READS A CSS VARIABLE */
+    --gradient:   linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* ===== Base ===== */
+
+/* Width and height include padding and border (easier sizing) */
+* {
+    box-sizing: border-box;
+}
+
+/* Full-height page: header, main grows, footer at the bottom */
+body {
+    margin: 0;
+    min-height: 100vh;               /* 100vh = full screen height */
+    display: flex;
+    flex-direction: column;
+    /* System fonts: modern look, nothing to download */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 1.8em;
+    letter-spacing: -0.02em;         /* slightly tighter titles */
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.1em;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Grey secondary text */
+.muted {
+    color: var(--muted);
+}
+
+/* ===== Header ===== */
+
+/* Stays at the top while scrolling */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;                     /* above the page content */
+    background: rgba(255, 255, 255, 0.85);
+    /* BLUR(): BLURS WHAT IS BEHIND THE HEADER (FROSTED GLASS EFFECT) */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Centered content with a max width */
+.header-inner {
+    display: flex;
+    justify-content: space-between;  /* logo left, links right */
+    align-items: center;
+    flex-wrap: wrap;                 /* links go to a new line on small screens */
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+}
+
+/* Logo text filled with the gradient */
+.logo {
+    font-size: 1.5em;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;   /* the background only shows inside the letters */
+    background-clip: text;
+    color: transparent;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Nav links: rounded "pills" */
+.nav a {
+    padding: 8px 14px;
+    border-radius: 999px;            /* fully rounded */
+    color: var(--text);
+    font-weight: 500;
+}
+
+.nav a:hover {
+    background: var(--bg);
+    text-decoration: none;
+}
+
+/* The logout form sits inline with the links */
+.nav-form {
+    margin: 0;
+}
+
+/* "Sign up" link and "Logout" button: gradient pill */
+.nav .nav-button,
+.nav-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav .nav-button:hover,
+.nav-button:hover {
+    background: var(--gradient);
+    opacity: 0.9;
+}
+
+/* ===== Main ===== */
+
+.main {
+    flex: 1;                         /* takes all free space, pushes footer down */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;                  /* centered */
+    padding: 32px 20px;
+}
+
+/* ===== Cards ===== */
+
+/* White box with rounded corners and a soft shadow */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+/* Small centered card (login, sign up, errors) */
+.auth-card {
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+.auth-card h1 {
+    margin-bottom: 4px;
+}
+
+.auth-links {
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Centered message in an empty card */
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 20px;
+}
+
+/* ===== Flash messages ===== */
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border-left: 4px solid;          /* colored bar on the left */
+    font-weight: 500;
+}
+
+.flash-success {
+    background: #ecfdf5;
+    border-color: var(--success);
+    color: #065f46;
+}
+
+.flash-error {
+    background: #fef2f2;
+    border-color: var(--danger);
+    color: #991b1b;
+}
+
+/* ===== Forms ===== */
+
+/* Form fields stacked one under the other */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.form label {
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"] {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fafafa;
+    font: inherit;
+    /* TRANSITION: ANIMATES THE CHANGE (HERE 0.2 SECONDS) */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Field being typed in: colored border and soft glow */
+.form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.15);
+}
+
+/* Checkbox and its text on one line */
+.form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+/* The submit button takes the full width */
+.form .btn {
+    margin-top: 16px;
+}
+
+/* ===== Buttons ===== */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--gradient);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+/* Lifts a little on hover */
+.btn:hover {
+    /* TRANSLATEY(): MOVES THE ELEMENT UP OR DOWN */
+    transform: translateY(-1px);
+    opacity: 0.95;
+    text-decoration: none;
+}
+
+/* Grey and not clickable when disabled */
+.btn:disabled {
+    background: #d1d5db;
+    color: #fff;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* White button with a border */
+.btn-secondary {
+    background: var(--surface);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.btn-secondary:disabled {
+    background: var(--surface);
+    color: #9ca3af;
+    border-color: var(--border);
+}
+
+/* Red button (delete) */
+.btn-danger {
+    background: var(--danger);
+}
+
+/* Smaller button */
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85em;
+}
+
+/* ===== Settings page ===== */
+
+/* Two cards side by side (one under the other on phones) */
+.settings {
+    display: grid;
+    /* REPEAT(AUTO-FIT, MINMAX(300PX, 1FR)): AS MANY COLUMNS AS FIT, EACH AT LEAST 300PX WIDE */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ===== Editor page ===== */
+
+/* Main card on the left, side card on the right */
+.editor {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.editor-main {
+    flex: 3;                         /* 3/4 of the width */
+    min-width: 0;                    /* lets the card shrink on small screens */
+}
+
+.editor-side {
+    flex: 1;                         /* 1/4 of the width */
+}
+
+.editor-main h2 {
+    margin-top: 24px;
+}
+
+/* Webcam box (4:3) with the overlay stacked on top */
+.preview {
+    position: relative;              /* the overlay is placed relative to this box */
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #111;
+    border-radius: var(--radius);
+    overflow: hidden;                /* cut the video to the rounded corners */
+}
+
+.preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;               /* crop the video to 4:3, like the server does */
+}
+
+.preview-overlay {
+    position: absolute;              /* exactly on top of the video */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Overlay choices in a row */
+.overlays {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Hide the radio button: clicking the picture selects it */
+.overlay-choice input {
+    display: none;
+}
+
+.overlay-choice img {
+    display: block;
+    width: 120px;
+    height: 90px;
+    background: var(--bg);           /* light grey behind the transparent parts */
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.overlay-choice img:hover {
+    transform: translateY(-2px);
+}
+
+/* The selected overlay gets an accent border and glow */
+.overlay-choice input:checked + img {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.2);
+}
+
+/* Take picture / or / file / upload on one line */
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* File picker: style its "Choose file" button like our secondary button */
+/* ::FILE-SELECTOR-BUTTON: THE BUTTON INSIDE AN <INPUT TYPE="FILE"> */
+input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    color: var(--muted);
+}
+
+/* Thumbnails of my pictures */
+.thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+.thumb form {
+    margin: 0;
+}
+
+/* ===== Gallery page ===== */
+
+/* One column of pictures, centered (like a social feed) */
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* The flex gap already spaces the title */
+.feed h1 {
+    margin: 0;
+}
+
+.post {
+    padding: 16px;
+}
+
+/* Author on the left, date on the right */
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Heart button: no box, just the heart and the number */
+.like-form {
+    margin: 10px 0 0;
+}
+
+.like-button {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 1.05em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.like-button:hover {
+    border-color: var(--accent-2);
+}
+
+/* Liked: pink heart and border */
+.like-button.liked {
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+}
+
+/* Visitors only see the number */
+.like-static {
+    margin: 10px 0 0;
+    color: var(--muted);
+}
+
+/* Comments list: no bullets */
+.comments {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+}
+
+.comments li {
+    padding: 4px 0;
+    /* WORD-WRAP: BREAKS VERY LONG WORDS SO THEY DON'T GO OUT OF THE CARD */
+    word-wrap: break-word;
+}
+
+/* Comment field and "Send" button on one line */
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+}
+
+.comment-form input {
+    flex: 1;                         /* the field takes all free width */
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fafafa;
+    font: inherit;
+}
+
+.comment-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+}
+
+/* Newer / Page x of y / Older */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+/* ===== Footer ===== */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.9em;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ===== Small screens (phones) ===== */
+
+/* @MEDIA: THESE RULES ONLY APPLY WHEN THE SCREEN IS 700PX WIDE OR LESS */
+@media (max-width: 700px) {
+    /* Logo above, links below, centered */
+    .header-inner {
+        flex-direction: column;
+    }
+
+    .main {
+        padding: 20px 14px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    /* Side card goes under the main card */
+    .editor {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Thumbnails in 2 columns on phones */
+    .thumbs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .overlay-choice img {
+        width: 90px;
+        height: 68px;
+    }
+}

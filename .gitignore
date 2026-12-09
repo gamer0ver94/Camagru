@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# User-generated images (keep the folder itself)
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
