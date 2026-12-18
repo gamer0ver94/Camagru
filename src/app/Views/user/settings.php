@@ -1,4 +1,6 @@
-<!-- Settings: two cards (profile and password) -->
+<?php
+$user = $data['user'];
+?>
 <h1>Settings</h1>
 
 <?php require APP . '/Views/partials/errors.php'; ?>
@@ -16,8 +18,7 @@
             <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" value="<?= e($user['email']) ?>" required maxlength="255">
 
-            <!-- Checked when the preference is on -->
-            <label class="checkbox">
+            <label class="check">
                 <input type="checkbox" name="notify" <?= $user['notify_comments'] ? 'checked' : '' ?>>
                 Email me when someone comments on my pictures
             </label>
@@ -31,7 +32,6 @@
         <form action="/settings/password" method="post" class="form">
             <?= Csrf::field() ?>
 
-            <!-- Hidden username: tells password managers which account this is (no "name", so it is not sent) -->
             <input type="text" value="<?= e($user['username']) ?>" autocomplete="username" hidden>
 
             <label for="current">Current password</label>

@@ -1,5 +1,7 @@
-<!-- Sign-up form, in a centered card -->
-<div class="card auth-card">
+<?php
+$old = $data['old'] ?? [];
+?>
+<div class="card narrow">
     <h1>Create your account</h1>
     <p class="muted">Join Camagru and start making pictures.</p>
 
@@ -25,5 +27,5 @@
         <button type="submit" class="btn">Create account</button>
     </form>
 
-    <p class="auth-links">Already have an account? <a href="/login">Log in</a></p>
+    <p class="links">Already have an account? <a href="/login">Log in</a></p>
 </div>

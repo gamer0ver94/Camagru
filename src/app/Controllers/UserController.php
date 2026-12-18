@@ -1,9 +1,7 @@
 <?php
-// Settings page of the logged-in user: profile (username, email, notifications) and password.
 
 class UserController
 {
-    // GET /settings : show both forms
     public function settings()
     {
         requireLogin();
@@ -14,25 +12,21 @@ class UserController
         ]);
     }
 
-    // POST /settings/profile : change username, email and notifications
     public function updateProfile()
     {
         requireLogin();
 
         $id = Session::userId();
-        // $_POST: PHP ARRAY WITH THE SENT FORM FIELDS
-        // TRIM(): REMOVES SPACES AT THE START AND END OF THE TEXT
-        $username = trim($_POST['username'] ?? '');
-        $email    = trim($_POST['email'] ?? '');
-        // ISSET(): TRUE IF THE KEY EXISTS (A CHECKBOX IS ONLY SENT WHEN IT'S CHECKED)
+        $username = trim(input($_POST, 'username'));
+        $email    = trim(input($_POST, 'email'));
         $notify   = isset($_POST['notify']);
 
-        // Check the values (taken = used by ANOTHER user, not me)
-        // ARRAY_FILTER(): REMOVES THE EMPTY ITEMS ('') FROM AN ARRAY
-        $errors = array_filter([
-            Validator::username($username),
-            Validator::email($email),
-        ]);
+        $errors = [];
+        foreach ([Validator::username($username), Validator::email($email)] as $error) {
+            if ($error !== '') {
+                $errors[] = $error;
+            }
+        }
         if (User::usernameTaken($username, $id)) {
             $errors[] = 'This username is already taken.';
         }
@@ -50,23 +44,22 @@ class UserController
         redirect('/settings');
     }
 
-    // POST /settings/password : change the password (current password required)
     public function updatePassword()
     {
         requireLogin();
 
         $user     = User::findById(Session::userId());
-        $current  = $_POST['current'] ?? '';
-        $password = $_POST['password'] ?? '';
-        $confirm  = $_POST['confirm'] ?? '';
+        $current  = input($_POST, 'current');
+        $password = input($_POST, 'password');
+        $confirm  = input($_POST, 'confirm');
 
         $errors = [];
-        // PASSWORD_VERIFY(): TRUE IF THE PASSWORD MATCHES THE SAVED HASH
         if (!password_verify($current, $user['password_hash'])) {
             $errors[] = 'Current password is wrong.';
         }
-        // ARRAY_MERGE(): JOINS TWO ARRAYS INTO ONE
-        $errors = array_merge($errors, array_filter([Validator::password($password)]));
+        if (Validator::password($password) !== '') {
+            $errors[] = Validator::password($password);
+        }
         if ($password !== $confirm) {
             $errors[] = 'The two new passwords are different.';
         }
@@ -81,8 +74,7 @@ class UserController
         redirect('/settings');
     }
 
-    // Show the settings page again with error messages
-    private function showWithErrors($errors)
+    private function showWithErrors(array $errors)
     {
         View::render('user/settings', [
             'title'  => 'Settings',

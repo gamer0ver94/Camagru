@@ -1,5 +1,7 @@
-<!-- Login form, in a centered card -->
-<div class="card auth-card">
+<?php
+$old = $data['old'] ?? [];
+?>
+<div class="card narrow">
     <h1>Welcome back</h1>
     <p class="muted">Log in to your account.</p>
 
@@ -17,6 +19,6 @@
         <button type="submit" class="btn">Log in</button>
     </form>
 
-    <p class="auth-links"><a href="/forgot">Forgot your password?</a></p>
-    <p class="auth-links">No account yet? <a href="/register">Sign up</a></p>
+    <p class="links"><a href="/forgot">Forgot your password?</a></p>
+    <p class="links">No account yet? <a href="/register">Sign up</a></p>
 </div>

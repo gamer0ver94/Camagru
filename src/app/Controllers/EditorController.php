@@ -1,9 +1,7 @@
 <?php
-// Editor page: webcam, overlays, and the user's own pictures.
 
 class EditorController
 {
-    // GET /editor : only for logged-in users
     public function index()
     {
         requireLogin();
